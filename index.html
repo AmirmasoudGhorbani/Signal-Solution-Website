@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-NZ">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-05LKBD5TMP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-05LKBD5TMP');
-</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TV Signal Solutions — Crystal-Clear Signal, Auckland-Wide</title>
@@ -56,1088 +47,211 @@
       name="twitter:image"
       content="https://www.tvsignalsolutions.co.nz/assets/brand-mark.png"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <script
-      src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
-      integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
-      integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"
-      crossorigin="anonymous"
-    ></script>
+    <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/styles.css" />
+    <noscript><style>#hero-canvas { display: none; }</style></noscript>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-05LKBD5TMP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-05LKBD5TMP');
+</script>
   </head>
   <body>
-    <canvas class="bg-field" id="bg-field"></canvas>
-    <div class="bg-grad"></div>
-    <div class="bg-grid"></div>
-    <canvas class="bg-net" id="bg-net"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- ===================== NAV ===================== -->
-    <!-- ── Legacy SVG defs (kept for any remaining uses) ─────── -->
-    <svg
-      width="0"
-      height="0"
-      aria-hidden="true"
-      style="position: absolute; overflow: hidden"
-    >
-      <defs>
-        <radialGradient
-          id="tvss-dsh"
-          cx="66%"
-          cy="30%"
-          r="72%"
-          gradientUnits="objectBoundingBox"
-        >
-          <stop offset="0%" stop-color="#c8f2ff" />
-          <stop offset="20%" stop-color="#61d4ff" stop-opacity=".9" />
-          <stop offset="58%" stop-color="#194ea0" stop-opacity=".88" />
-          <stop offset="100%" stop-color="#050e22" stop-opacity=".97" />
-        </radialGradient>
-        <linearGradient id="tvss-rng" x1="4%" y1="58%" x2="96%" y2="36%">
-          <stop offset="0%" stop-color="#61d4ff" stop-opacity=".04" />
-          <stop offset="28%" stop-color="#61d4ff" stop-opacity=".9" />
-          <stop offset="68%" stop-color="#2ea3ff" stop-opacity=".85" />
-          <stop offset="100%" stop-color="#2ea3ff" stop-opacity=".04" />
-        </linearGradient>
-        <symbol id="tvss-lm" viewBox="0 0 100 100" overflow="visible">
-          <line
-            x1="30"
-            y1="61"
-            x2="30"
-            y2="80"
-            stroke="#6888a8"
-            stroke-width="2.8"
-            stroke-linecap="round"
-          />
-          <path
-            d="M20 84 L30 73 L40 84"
-            fill="none"
-            stroke="#6888a8"
-            stroke-width="2.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <line
-            x1="15"
-            y1="86"
-            x2="45"
-            y2="86"
-            stroke="#6888a8"
-            stroke-width="2"
-            stroke-linecap="round"
-            opacity=".42"
-          />
-          <path
-            d="M 3,54 A 32 11 -15 0 0 65,38"
-            fill="none"
-            stroke="url(#tvss-rng)"
-            stroke-width="2.8"
-            stroke-linecap="round"
-            opacity=".42"
-          />
-          <g transform="rotate(-28 29 43)">
-            <ellipse cx="29" cy="43" rx="23" ry="10" fill="url(#tvss-dsh)" />
-            <ellipse
-              cx="30"
-              cy="43"
-              rx="14.5"
-              ry="6.2"
-              fill="none"
-              stroke="#61d4ff"
-              stroke-width=".7"
-              opacity=".28"
-            />
-            <ellipse
-              cx="29"
-              cy="43"
-              rx="23"
-              ry="10"
-              fill="none"
-              stroke="#3db8f0"
-              stroke-width="1.3"
-              opacity=".52"
-            />
-          </g>
-          <line
-            x1="29"
-            y1="41"
-            x2="50"
-            y2="26"
-            stroke="#c0dcf5"
-            stroke-width="2.1"
-            stroke-linecap="round"
-            opacity=".72"
-          />
-          <line
-            x1="36"
-            y1="46"
-            x2="50"
-            y2="26"
-            stroke="#c0dcf5"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            opacity=".32"
-          />
-          <circle cx="50" cy="26" r="3.8" fill="#2ea3ff" />
-          <circle
-            cx="50"
-            cy="26"
-            r="3.8"
-            fill="none"
-            stroke="#80d8ff"
-            stroke-width="1"
-            opacity=".6"
-          />
-          <circle cx="49" cy="25" r="1.5" fill="#d4f4ff" opacity=".5" />
-          <path
-            d="M 65,38 A 32 11 -15 0 1 3,54"
-            fill="none"
-            stroke="url(#tvss-rng)"
-            stroke-width="3"
-            stroke-linecap="round"
-          />
-          <path
-            d="M 53.8,17.4 A 9.4 9.4 0 0 1 58.8,29.2"
-            fill="none"
-            stroke="#61d4ff"
-            stroke-width="2.5"
-            stroke-linecap="round"
-          />
-          <path
-            d="M 56.7,11.0 A 16.4 16.4 0 0 1 65.4,31.6"
-            fill="none"
-            stroke="#61d4ff"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            opacity=".76"
-          />
-          <path
-            d="M 59.6,4.6 A 23.4 23.4 0 0 1 72.0,34.0"
-            fill="none"
-            stroke="#61d4ff"
-            stroke-width="2"
-            stroke-linecap="round"
-            opacity=".52"
-          />
-        </symbol>
-      </defs>
-    </svg>
-
-    <header class="nav" id="nav">
+    <header class="nav">
       <div class="wrap nav-inner">
-        <a class="brand" href="#top" aria-label="TV Signal Solutions home">
-          <img
-            class="brand-mark"
-            src="assets/brand-mark.png"
-            alt=""
-            aria-hidden="true"
-          />
-          <span class="brand-name"
-            ><b>TV SIGNAL</b> SOLUTIONS<span>AUCKLAND · NEW ZEALAND</span></span
-          >
+        <a class="brand" href="#top">
+          <img src="assets/brand-mark-144.webp" alt="" width="48" height="48" />
+          <span><b>TV Signal</b> Solutions</span>
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Main">
           <a href="#services">Services</a>
-          <a href="#process">How it works</a>
-          <a href="#coverage">Coverage</a>
-          <a href="#work">Work</a>
-          <a href="#why">Why us</a>
+          <a href="#work">Recent work</a>
           <a href="#reviews">Reviews</a>
+          <a href="#coverage">Coverage</a>
           <a href="#contact">Contact</a>
         </nav>
-        <div class="nav-cta">
-          <a class="nav-phone" href="tel:0220746441">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
-              />
-            </svg>
-            022 074 6441
-          </a>
-          <a class="btn btn-primary" href="#contact">Get a quote</a>
-          <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            </svg>
-          </button>
-        </div>
+        <a class="nav-phone" href="tel:0220746441"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg><span>022 074 6441</span></a>
+        <details class="menu" id="menu">
+          <summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18" /></svg></summary>
+          <nav aria-label="Menu">
+          <a href="#services">Services</a>
+          <a href="#work">Recent work</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#contact">Contact</a>
+          </nav>
+        </details>
       </div>
     </header>
 
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#services">Services</a>
-      <a href="#process">How it works</a>
-      <a href="#coverage">Coverage</a>
-      <a href="#work">Work</a>
-      <a href="#why">Why us</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-primary" href="tel:0220746441">Call 022 074 6441</a>
-    </div>
+    <main id="main">
+      <section class="hero" id="top">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="wrap hero-copy">
+          <h1><span class="keep">Crystal-clear</span> signal, anywhere in Auckland.</h1>
+          <p class="lede">TV aerials, Starlink, WiFi and CCTV, installed and repaired by ex-broadcast technicians.</p>
+          <div class="actions" id="hero-actions">
+            <a class="btn btn-main" href="tel:0220746441"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Call 022 074 6441</a>
+            <a class="btn btn-line" href="#contact">Get a free quote</a>
+          </div>
+          <p class="hero-note"><a href="#reviews"><span class="star" aria-hidden="true">★</span> 4.8 from Google reviews</a></p>
+        </div>
+      </section>
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="top">
-      <canvas id="hero-canvas"></canvas>
-      <div class="hero-fallback" id="hero-fallback"></div>
-      <div class="hero-glow"></div>
-      <div class="hero-content">
-        <span class="kicker">100% NZ Owned · Auckland-Wide</span>
-        <h1>
-          Crystal-clear signal,<br /><span class="grad-text"
-            >anywhere in Auckland.</span
-          >
-        </h1>
-        <p class="hero-sub">
-          Expert TV aerials, satellite &amp; Starlink, WiFi and signal solutions
-          — installed, repaired and fine-tuned by ex-broadcast technicians.
-          Same-day callouts, work guaranteed.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#contact">Get a free quote</a>
-          <a class="btn btn-ghost btn-lg" href="tel:0220746441">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
-              />
-            </svg>
-            Call 022 074 6441
-          </a>
+      <section class="wrap services" id="services">
+        <div class="section-head">
+          <h2>One team for every signal in your home</h2>
+          <p>Same-day callouts if we're not fully booked, and all work is guaranteed.</p>
         </div>
-        <div class="hero-trust">
-          <span class="stars">★★★★★</span> <span>4.8 from Google reviews</span>
-          <span class="dot"></span> <span>Same-day callouts if not fully booked</span>
-          <span class="dot"></span> <span>Guaranteed work</span>
-        </div>
-      </div>
+        <ul class="service-list">
+          <li>
+            <h3>TV aerials</h3>
+            <p>UHF, Freeview and FM antennas installed, repaired and upgraded, with extra TV points in any room.</p>
+          </li>
+          <li>
+            <h3>TV repair</h3>
+            <p>Dead screens, no power, board-level faults and software glitches, diagnosed on site.</p>
+          </li>
+          <li>
+            <h3>Satellite and Starlink</h3>
+            <p>Dishes aligned properly and Starlink set up with tidy cabling.</p>
+          </li>
+          <li>
+            <h3>Reception and tuning</h3>
+            <p>Pixelation, dropouts and missing channels tracked down and fixed.</p>
+          </li>
+          <li>
+            <h3>4G and mobile signal</h3>
+            <p>Signal boosting and 4G modems for homes with patchy coverage, rural ones included.</p>
+          </li>
+          <li>
+            <h3>WiFi and networking</h3>
+            <p>Mesh WiFi and network cabling that reaches every room.</p>
+          </li>
+          <li>
+            <h3>CCTV, security and IT</h3>
+            <p>Cameras and smart-home security, plus IT help without the jargon.</p>
+          </li>
+        </ul>
+      </section>
 
-      <div class="hud-chip">
-        <div class="hud">
-          <span class="live"></span
-          ><span>Signal locked · <b>98% strength</b></span>
+      <section class="work" id="work">
+        <h2 class="wrap">Recent work</h2>
+        <div class="jobs">
+        <figure class="job job-wide">
+          <img src="assets/work/antenna-480.webp" srcset="assets/work/antenna-480.webp 480w, assets/work/antenna-820.webp 820w" sizes="(min-width: 800px) 33vw, 100vw" width="820" height="615" alt="Combined satellite dish and UHF aerial mounted on a mast" loading="lazy" decoding="async" />
+          <figcaption>Satellite dish and UHF aerial on one mast</figcaption>
+        </figure>
+        <figure class="job job-tall">
+          <img src="assets/work/cctv-480.webp" srcset="assets/work/cctv-480.webp 480w, assets/work/cctv-600.webp 600w" sizes="(min-width: 800px) 19vw, 50vw" width="600" height="800" alt="Outdoor turret CCTV camera installed under the eaves" loading="lazy" decoding="async" />
+          <figcaption>Security camera under the eaves</figcaption>
+        </figure>
+        <figure class="job job-wide">
+          <img src="assets/work/diagnosis-480.webp" srcset="assets/work/diagnosis-480.webp 480w, assets/work/diagnosis-820.webp 820w" sizes="(min-width: 800px) 33vw, 100vw" width="820" height="615" alt="Satellite dish on a two-storey wall with a ladder below it" loading="lazy" decoding="async" />
+          <figcaption>Faulty dish re-secured on a two-storey wall</figcaption>
+        </figure>
+        <figure class="job job-tall">
+          <img src="assets/work/starlink-480.webp" srcset="assets/work/starlink-480.webp 480w, assets/work/starlink-615.webp 615w" sizes="(min-width: 800px) 19vw, 50vw" width="615" height="820" alt="Starlink dish mounted clear of the roofline" loading="lazy" decoding="async" />
+          <figcaption>Starlink with a clear view of the sky</figcaption>
+        </figure>
         </div>
-        <div class="hud" style="animation-delay: -3s">
-          <span class="live"></span><span>Network · <b>Auckland-wide</b></span>
-        </div>
-      </div>
+      </section>
 
-      <div class="scroll-cue">
-        Scroll
-        <div class="bar"></div>
-      </div>
-    </section>
-
-    <!-- ===================== STRIP ===================== -->
-    <div class="strip" aria-hidden="true">
-      <div class="marquee">
-        <span>UHF Aerials</span><span>Freeview</span><span>TV Repair</span
-        ><span>Satellite</span><span>Starlink Cabling</span
-        ><span>Whole-home WiFi</span><span>4G Signal Boost</span
-        ><span>CCTV &amp; Security</span><span>Smart Home</span
-        ><span>IT Support</span><span>Multi-room TV</span> <span>UHF Aerials</span
-        ><span>Freeview</span><span>TV Repair</span><span>Satellite</span
-        ><span>Starlink Cabling</span><span>Whole-home WiFi</span
-        ><span>4G Signal Boost</span><span>CCTV &amp; Security</span
-        ><span>Smart Home</span><span>IT Support</span
-        ><span>Multi-room TV</span>
-      </div>
-    </div>
-
-    <!-- ===================== SERVICES ===================== -->
-    <section class="section-pad" id="services">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker">What we do</span>
-          <h2 class="sec-title">One team for every signal in your home</h2>
-          <p class="sec-sub">
-            Frustrated with unreliable technology? You're not alone. From a
-            fuzzy TV picture to a dead spot in the back bedroom, we're your
-            local tech partner — supplying, setting up and fine-tuning the
-            technology that keeps your home connected.
-          </p>
+      <section class="wrap reviews" id="reviews">
+        <div class="section-head">
+          <h2>Loved by Aucklanders</h2>
+          <p class="score"><span class="star" aria-hidden="true">★</span> 4.8 from Google reviews. <a href="https://www.google.com/search?q=TV+Signal+Solutions+Auckland+reviews" target="_blank" rel="noopener">Read them all</a></p>
         </div>
+          <blockquote class="quote quote-lead">
+            <p>We suddenly had no TV signal. Abdul replied — very friendly, uncomplicated and offered the best price, so we picked him. We let him know that we are Deaf. Not a problem for him: he came on time, communication went smoothly by writing, and he cracked the problem within 10 minutes. Awesome service.</p>
+            <footer><cite>Michael Heuberger</cite> Google review</footer>
+          </blockquote>
+        <div class="quotes" tabindex="0" role="group" aria-label="More reviews">
+          <blockquote class="quote">
+            <p>Found Abdul online and made contact and came round to take care of our signal issues. Couldn't recommend him highly enough. He took care of all the issues and went above and beyond — tidying up all our broadband, Wi-Fi, computers &amp; TVs. Everything is working perfectly. Extremely knowledgeable &amp; professional. Will always be using him in future.</p>
+            <footer><cite>Paul Davidson</cite> Local Guide, Google review</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>What a wonderful person Abdul is. He is a credit to his profession and his work is of the highest standard. I totally recommend his services and I doubt you will get a better skilled technician anywhere else. Abdul systematically found the problem and rectified it accordingly. One happy customer.</p>
+            <footer><cite>Elliott Burcher</cite> Google review</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>Awesome service. Abdul is so clever, friendly, reliable and reasonably priced. Also very patient (as I am so tech-challenged!). He did a few different jobs for us, turned up on time, great communication and everything is now working perfectly.</p>
+            <footer><cite>Tracie Byerley</cite> Local Guide, Google review</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>I was delighted at the fast response to fixing my aerial. Abdul arrived spot on time and quickly came up with a solution to the issue. His work ethic and attention to detail exceed expectations and I have no reservations in recommending his services.</p>
+            <footer><cite>David Hedgley</cite> Google review</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>Professional, prompt, fairly priced service.</p>
+            <footer><cite>Jane Henrys</cite> Google review</footer>
+          </blockquote>
+        </div>
+      </section>
 
-        <div id="svc-carousel-root" class="reveal"></div>
-      </div>
-    </section>
+      <section class="wrap coverage" id="coverage">
+        <div>
+          <h2>A family business, all over Auckland</h2>
+          <p class="lede">We're 100% New Zealand owned and operated. Our technicians have worked for some of the country's leading TV, broadcasting and tech companies.</p>
+          <p class="lede">We look after homes and commercial jobs of every size, and senior citizens get a discounted rate.</p>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 985 966" aria-hidden="true">
+            <path class="land" d="M1105 1086L1088 1086L1067 1086L983 1086L967 1086L954 1086L938 1086L942 1086L938 1086L930 1086L922 1086L918 1086L938 1086L934 1086L922 1086L785 1086L757 1086L729 1086L700 1086L648 1086L636 1086L624 1086L608 1086L583 1086L567 1086L563 1086L579 1086L575 1086L571 1086L567 1086L575 1086L600 1086L608 1086L591 1086L563 1086L531 1086L507 1086L491 1086L479 1086L466 1086L462 1086L515 1086L531 1086L523 1086L515 1086L503 1086L491 1086L479 1086L466 1086L454 1086L442 1086L426 1086L374 1086L321 1086L281 1086L269 1086L281 1086L301 1086L354 1086L370 1086L414 1086L442 1086L470 1086L487 1086L511 1086L527 1086L539 1086L551 1086L567 1086L571 1086L567 1086L563 1086L547 1086L539 1086L547 1086L563 1086L579 1086L595 1086L608 1086L624 1086L636 1086L644 1086L652 1086L656 1086L660 1086L684 1086L692 1086L761 1086L821 1086L874 1086L906 1086L918 1086L926 1086L930 1086L938 1086L942 1086L950 1086L958 1086L967 1086L958 1086L954 1086L967 1086L979 1086L983 1086L975 1086L958 1086L942 1086L922 1086L910 1086L890 1086L805 1086L781 1086L680 1086L604 1086L539 1086L511 1086L462 1086L422 1086L329 1086L261 1086L233 1086L204 1086L87 1086L63 1086L-1 1086L-46 1086L-102 1086L-120 1086L7 1086L63 1086L112 1086L245 1086L261 1086L273 1086L281 1086L285 1086L289 1086L309 1086L301 1086L305 1086L309 1086L313 1086L317 1086L325 1086L366 1086L382 1086L390 1086L394 1086L406 1086L402 1086L394 1086L386 1086L394 1086L410 1086L430 1086L450 1086L470 1086L474 1086L483 1086L491 1086L499 1086L515 1086L531 1086L547 1086L567 1086L559 1086L535 1086L567 1086L600 1086L632 1086L652 1086L632 1086L624 1086L616 1086L608 1086L587 1086L555 1086L535 1086L523 1086L519 1086L515 1086L495 1086L483 1086L487 1086L491 1086L503 1086L511 1086L523 1086L535 1086L571 1086L591 1086L579 1086L551 1086L535 1086L523 1086L511 1086L479 1086L474 1086L483 1086L515 1086L567 1086L632 1086L692 1086L688 1086L680 1086L672 1086L660 1086L676 1086L688 1086L692 1086L684 1086L636 1086L632 1086L628 1086L620 1086L616 1086L612 1086L604 1086L567 1086L551 1086L479 1086L414 1086L402 1086L410 1086L422 1086L458 1086L470 1086L483 1086L491 1086L507 1086L535 1086L531 1086L519 1086L503 1086L491 1086L470 1086L462 1086L430 1086L414 1086L390 1086L370 1086L325 1082L313 1037L289 987L285 976L277 945L228 855L220 815L241 815L273 822L317 808L333 812L345 824L341 841L329 855L329 864L386 976L390 1021L406 1054L426 1070L438 1037L422 1002L422 980L434 968L466 976L483 973L499 961L474 961L418 952L398 942L418 933L479 881L487 883L483 914L531 857L555 838L583 834L628 883L640 893L656 886L660 872L652 850L644 834L648 820L587 796L567 779L551 784L539 768L531 739L523 720L495 753L479 739L474 708L487 692L499 687L515 678L527 664L531 647L458 635L382 640L345 649L313 673L305 690L297 723L293 739L281 753L273 753L245 730L228 753L204 775L180 784L156 772L144 749L99 588L75 458L55 394L-5 288L-120 91L-120 28L-120 -39L-120 -53L-120 -67L-120 -74L-120 -76L-120 -39L-120 -20L-120 2L-120 -36L-120 -50L-120 -57L-114 -46L-98 -1L-74 21L-50 68L-34 77L-18 84L-5 96L-5 113L-22 125L23 143L35 146L35 148L23 155L7 162L-9 165L3 172L7 184L7 198L-1 212L15 212L23 217L47 231L47 221L47 203L47 193L59 212L67 245L79 259L91 231L103 233L107 217L112 195L116 174L124 165L140 148L148 136L128 141L124 146L112 117L124 56L116 39L103 61L99 49L99 -24L99 -29L103 -36L124 -57L116 -72L99 -88L91 -102L95 -119L120 -120L83 -120L75 -120L59 -120L43 -120L35 -120L-34 -120L-66 -120L-94 -120L-98 -120L-86 -120L-74 -120L-62 -120L-50 -120L-30 -120L19 -120L39 -120L59 -120L75 -120L91 -120L124 -120L152 -120L164 -120L172 -120L180 -120L184 -120L180 -120L176 -120L172 -120L168 -120L156 -120L144 -120L128 -120L124 -120L112 -120L99 -120L75 -120L63 -120L51 -120L35 -120L11 -120L-9 -120L-38 -120L-54 -120L-62 -120L-66 -120L-58 -120L-22 -120L-5 -120L3 -120L11 -120L27 -120L55 -120L59 -120L63 -120L67 -120L87 -120L99 -120L103 -120L91 -120L79 -120L39 -120L43 -120L27 -120L3 -120L-30 -120L-14 -120L-9 -120L-22 -120L-34 -120L-42 -120L-46 -120L-50 -120L-58 -120L-66 -120L-74 -120L-90 -120L-94 -120L-98 -120L-94 -120L-86 -120L-102 -120L-114 -120L-120 -120L-114 -120L-120 -120L-110 -120L-102 -120L-98 -120L-90 -120L-78 -120L-66 -120L-46 -120L-86 -120L-94 -120L-102 -120L-110 -120L-120 -120L-120 -114L-120 -112L-120 -120L-118 -120L-106 -120L-94 -120L-82 -120L-78 -120L-74 -120L-42 -120L-9 -120L3 -120L-9 -120L-26 -120L-30 -120L-22 -120L-1 -120L23 -120L47 -120L35 -120L71 -120L55 -120L47 -120L15 -120L-22 -120L-30 -120L-14 -120L31 -120L55 -120L75 -120L99 -120L103 -120L107 -120L112 -120L116 -120L120 -120L128 -120L156 -120L160 -120L116 -120L124 -120L180 -120L237 -120L245 -120L228 -120L212 -120L164 -120L144 -120L132 -120L148 -120L192 -120L184 -120L168 -120L196 -120L208 -120L216 -120L212 -120L200 -120L188 -120L176 -120L241 -120L253 -120L249 -120L277 -120L245 -120L224 -120L200 -120L176 -120L184 -120L152 -120L136 -120L107 -120L91 -120L83 -120L71 -120L63 -120L59 -120L51 -120L47 -120L27 -120L31 -120L27 -120L23 -120L11 -120L-1 -120L-5 -120L-1 -120L-5 -120L-9 -120L-1 -120L19 -120L27 -120L35 -120L43 -120L63 -120L136 -120L160 -120L180 -120L176 -120L156 -120L132 -120L148 -120L152 -120L168 -120L216 -120L237 -120L253 -120L281 -120L293 -120L305 -120L301 -120L297 -120L293 -120L297 -120L309 -120L325 -120L345 -120L410 -120L446 -120L491 -120L519 -120L523 -120L515 -120L519 -120L523 -120L519 -120L515 -120L511 -120L507 -120L503 -120L499 -120L495 -120L491 -120L499 -120L527 -120L555 -120L583 -120L551 -120L458 -120L438 -120L442 -120L454 -98L474 -62L474 -36L474 -13L470 11L446 -55L430 -83L398 -95L418 -34L418 -10L394 -8L394 2L402 4L414 11L422 18L430 30L422 44L398 58L394 68L390 87L406 113L406 129L406 160L410 162L426 179L438 186L454 191L483 193L531 174L543 174L555 184L551 191L499 221L470 231L454 231L406 212L430 236L446 271L515 482L491 474L474 460L458 456L430 472L422 465L418 456L418 446L422 434L402 427L386 389L370 389L329 411L313 422L293 444L293 453L301 453L341 448L362 453L349 463L333 474L325 484L329 496L349 508L354 512L354 519L354 578L358 597L374 607L382 600L382 581L382 562L386 548L394 560L402 543L410 529L422 519L438 510L454 508L507 519L579 519L604 536L600 578L587 595L575 604L571 616L575 642L583 661L587 671L595 668L608 654L636 500L644 500L668 567L676 597L676 635L700 628L729 628L745 616L725 583L721 560L749 552L781 557L805 567L821 597L809 661L821 687L837 692L854 685L866 678L886 671L910 652L918 654L922 661L930 664L967 645L975 642L987 647L1011 668L1027 673L1035 678L1075 727L1083 742L1088 758L1092 779L1092 810L1075 907L1079 940L1096 971L1105 997L1105 1018L1105 1042L1105 1030L1105 1009L1105 999L1105 990L1105 983L1105 980L1105 987L1105 1002L1105 1032L1105 1061L1105 1077L1105 1080L1105 1068L1105 1061L1105 1047L1105 1025L1105 983L1105 945L1105 926L1105 886L1105 864L1105 791L1105 772L1105 763L1105 675L1105 659L1105 642L1105 628L1105 609L1105 595L1105 581L1105 567L1105 552L1105 538L1105 529L1105 536L1105 534L1105 510L1105 512L1105 510L1105 500L1105 496L1105 491L1105 486L1105 472L1105 467L1105 465L1105 460L1105 446L1105 430L1105 394L1105 406L1105 413L1105 399L1105 385L1105 370L1105 356L1105 314L1105 278L1105 243L1105 212L1105 207L1105 205L1105 200L1105 188L1105 184L1105 155L1105 143L1105 129L1105 110L1105 91L1105 70L1105 16L1105 -5L1105 2L1105 -8L1105 -1L1105 11L1105 23L1105 35L1105 39L1105 44L1105 49L1105 70L1105 73L1105 39L1105 65L1105 101L1105 136L1105 165L1105 184L1105 191L1105 226L1105 262L1105 281L1105 276L1105 262L1105 266L1105 278L1105 295L1105 299L1105 295L1105 299L1105 314L1105 328L1105 342L1105 356L1105 396L1105 401L1105 366L1105 359L1105 356L1105 344L1105 340L1105 342L1105 351L1105 359L1105 349L1105 328L1105 321L1105 318L1105 325L1105 342L1105 344L1105 335L1105 333L1105 356L1105 375L1105 380L1105 375L1105 382L1105 425L1105 434L1105 446L1105 458L1105 482L1105 510L1105 522L1105 531L1105 543L1105 552L1105 567L1105 574L1105 560L1105 543L1105 500L1105 482L1105 493L1105 484L1105 505L1105 522L1105 557L1105 571L1105 595L1105 607L1105 623L1105 692L1105 737L1105 744L1105 758L1105 772L1105 789L1105 803L1105 812L1105 805L1105 789L1105 779L1105 805L1105 841L1105 876L1105 907L1105 919L1105 924L1105 928L1105 933L1105 950L1105 990L1105 1009L1105 1002L1105 990L1105 976L1105 961L1105 997L1105 1025L1105 1051L1105 1068L1105 1084L1105 1086ZM906 366L930 351L938 356L946 370L958 389L950 396L934 401L922 413L918 427L930 456L930 470L926 479L922 484L906 482L898 482L874 489L854 493L829 489L781 472L793 460L765 437L757 434L741 448L729 451L725 434L729 411L737 394L745 396L801 394L813 401L825 415L837 422L858 408L906 366ZM551 -120L567 -120L583 -120L600 -109L608 -91L616 -57L612 -43L595 -39L555 -39L543 -43L559 -57L559 -72L551 -107L551 -120Z" />
+            <circle cx="381" cy="168" r="7" />
+            <circle cx="431" cy="427" r="7" />
+            <circle cx="280" cy="546" r="7" />
+            <circle cx="454" cy="532" r="7" />
+            <circle cx="616" cy="595" r="7" />
+            <circle cx="588" cy="721" r="7" />
+            <circle cx="655" cy="819" r="7" />
+          </svg>
+          <ul aria-label="Areas we cover">
+          <li class="to-e" style="left: 38.7%; top: 17.4%">Hibiscus Coast</li>
+          <li class="to-e" style="left: 43.8%; top: 44.2%">North Shore</li>
+          <li class="to-s" style="left: 28.4%; top: 56.5%">West Auckland</li>
+          <li class="to-e" style="left: 46.1%; top: 55.1%">Central Auckland</li>
+          <li class="to-e" style="left: 62.5%; top: 61.6%">East Auckland</li>
+          <li class="to-e" style="left: 59.7%; top: 74.6%">Manukau</li>
+          <li class="to-e" style="left: 66.5%; top: 84.8%">Papakura</li>
+          </ul>
+        </div>
+      </section>
 
-    <!-- ===================== PROCESS ===================== -->
-    <section class="section-pad" id="process">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker">How it works</span>
-          <h2 class="sec-title">From first call to perfect signal</h2>
-          <p class="sec-sub">
-            No call-out runaround. A clear, four-step process that gets you
-            sorted quickly — and right the first time.
-          </p>
-        </div>
-        <div class="steps reveal">
-          <div class="step">
-            <div class="step-no">01</div>
-            <h3>Book a visit</h3>
-            <p>
-              Call us or request a free quote online. Tell us the issue and
-              we'll find a time that suits — often same day.
-            </p>
-            <svg
-              class="connector"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </div>
-          <div class="step">
-            <div class="step-no">02</div>
-            <h3>On-site diagnosis</h3>
-            <p>
-              A technician arrives, tests your signal and equipment, and
-              pinpoints exactly what's going on — no guesswork.
-            </p>
-            <svg
-              class="connector"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </div>
-          <div class="step">
-            <div class="step-no">03</div>
-            <h3>Fix &amp; optimise</h3>
-            <p>
-              We install, repair or upgrade on the spot and tune everything to
-              spec — clean cabling, tidy work, done properly.
-            </p>
-            <svg
-              class="connector"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </div>
-          <div class="step">
-            <div class="step-no">04</div>
-            <h3>Tested &amp; guaranteed</h3>
-            <p>
-              We verify the signal with you before we leave, and back our
-              workmanship with a guarantee for total peace of mind.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== COVERAGE ===================== -->
-    <section class="section-pad" id="coverage">
-      <div class="wrap cov">
-        <div class="reveal">
-          <span class="kicker">Coverage</span>
-          <h2 class="sec-title">Auckland-wide, on-site, same day</h2>
-          <p class="sec-sub">
-            Based in Auckland and proudly local — we come to your home or
-            business right across the region, from the Hibiscus Coast to
-            Papakura and everywhere in between.
-          </p>
-          <div class="suburbs">
-            <span class="suburb">North Shore</span>
-            <span class="suburb">West Auckland</span>
-            <span class="suburb">Central Auckland</span>
-            <span class="suburb">East Auckland</span>
-            <span class="suburb">Manukau</span>
-            <span class="suburb">Papakura</span>
-            <span class="suburb">Hibiscus Coast</span>
-            <span class="suburb">Waitematā</span>
-          </div>
-        </div>
-        <div class="cov-map reveal d2">
-          <img
-            id="cov-img"
-            alt="Map of Auckland showing TV Signal Solutions coverage across the region"
-          />
-          <canvas id="cov-canvas"></canvas>
-          <span class="cov-badge">● Live network</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== RECENT WORK ===================== -->
-    <section class="section-pad" id="work">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker">Recent work</span>
-          <h2 class="sec-title">Signal solved, job done</h2>
-          <p class="sec-sub">
-            A look at recent installs and fixes across Auckland. Every job
-            tested, tidied and guaranteed before we leave.
-          </p>
-        </div>
-      </div>
-
-      <div class="work-carousel reveal">
-        <div class="wrap work-rail">
-          <button class="work-nav prev" id="work-prev" aria-label="Previous">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <button class="work-nav next" id="work-next" aria-label="Next">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-          <div class="work-track" id="work-track">
-            <article class="work-slide">
-              <div class="work-img">
-                <img
-                  src="assets/work/antenna.jpg"
-                  alt="Combined satellite dish and UHF aerial mounted on a mast"
-                  loading="lazy"
-                />
-              </div>
-              <div class="work-body">
-                <div class="work-meta">
-                  <span>Aerial &amp; Satellite</span><span class="dot"></span
-                  ><span>Auckland</span>
-                </div>
-                <h3>Satellite dish &amp; UHF aerial combo</h3>
-                <p>
-                  Satellite dish and digital UHF aerial mounted and aligned on a
-                  single mast — tuned for crisp Freeview and satellite
-                  reception.
-                </p>
-              </div>
-            </article>
-            <article class="work-slide">
-              <div class="work-img">
-                <img
-                  src="assets/work/cctv.jpg"
-                  alt="Outdoor turret CCTV camera installed under the eaves"
-                  loading="lazy"
-                />
-              </div>
-              <div class="work-body">
-                <div class="work-meta">
-                  <span>CCTV &amp; Security</span><span class="dot"></span
-                  ><span>Auckland</span>
-                </div>
-                <h3>Outdoor security camera install</h3>
-                <p>
-                  Discreet turret CCTV camera fitted under the eaves with
-                  concealed cabling and live remote viewing set up on the
-                  owner's phone.
-                </p>
-              </div>
-            </article>
-            <article class="work-slide">
-              <div class="work-img">
-                <img
-                  src="assets/work/diagnosis.jpg"
-                  alt="Technician diagnosing a satellite dish on a two-storey wall"
-                  loading="lazy"
-                />
-              </div>
-              <div class="work-body">
-                <div class="work-meta">
-                  <span>Reception fix</span><span class="dot"></span
-                  ><span>Auckland</span>
-                </div>
-                <h3>On-site signal diagnosis</h3>
-                <p>
-                  Faulty satellite dish diagnosed and re-secured on a two-storey
-                  wall — signal tested on the spot and restored to full
-                  strength.
-                </p>
-              </div>
-            </article>
-            <article class="work-slide">
-              <div class="work-img">
-                <img
-                  src="assets/work/starlink.jpg"
-                  alt="Starlink dish mounted clear of the roofline"
-                  loading="lazy"
-                />
-              </div>
-              <div class="work-body">
-                <div class="work-meta">
-                  <span>Satellite &amp; Starlink</span><span class="dot"></span
-                  ><span>Auckland</span>
-                </div>
-                <h3>Starlink dish install</h3>
-                <p>
-                  Starlink dish mounted clear of the roofline for an
-                  unobstructed view of the sky, with weather-sealed cabling run
-                  neatly inside.
-                </p>
-              </div>
-            </article>
-            <article class="work-slide">
-              <div class="work-img">
-                <img
-                  src="assets/work/ceiling.jpg"
-                  alt="Large TV ceiling-mounted on a custom drop bracket"
-                  loading="lazy"
-                />
-              </div>
-              <div class="work-body">
-                <div class="work-meta">
-                  <span>TV Mounting</span><span class="dot"></span
-                  ><span>Auckland</span>
-                </div>
-                <h3>Ceiling-mounted TV</h3>
-                <p>
-                  Large TV suspended from the ceiling on a custom drop bracket —
-                  the perfect viewing angle for an open-plan living space.
-                </p>
-              </div>
-            </article>
-            <article class="work-slide">
-              <div class="work-img">
-                <img
-                  src="assets/work/wall.jpg"
-                  alt="Slim wall-mounted TV above a floating shelf"
-                  loading="lazy"
-                />
-              </div>
-              <div class="work-body">
-                <div class="work-meta">
-                  <span>TV Mounting</span><span class="dot"></span
-                  ><span>Auckland</span>
-                </div>
-                <h3>Wall TV mount &amp; floating shelf</h3>
-                <p>
-                  Slim wall-mounted TV with fully concealed cabling and a
-                  floating shelf — a clean, modern finish with no visible wires.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div class="wrap"><div class="work-dots" id="work-dots"></div></div>
-      </div>
-    </section>
-
-    <!-- ===================== WHY US ===================== -->
-    <section class="section-pad" id="why">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="kicker">Why TV Signal Solutions</span>
-          <h2 class="sec-title">Local experts you can actually trust</h2>
-          <p class="sec-sub">
-            A 100% New Zealand owned and operated family business, with
-            technicians who've worked for some of the country's leading TV,
-            broadcasting and tech companies.
-          </p>
-        </div>
-        <div class="why">
-          <div class="why-item reveal d1">
-            <svg
-              class="wi"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path d="M4 22V4M4 4h12l-2 4 2 4H4" />
-            </svg>
-            <h3>100% NZ family-owned</h3>
-            <p>
-              A proudly local family business that treats your home like our own
-              — honest advice, no pushy sales.
-            </p>
-          </div>
-          <div class="why-item reveal d2">
-            <svg
-              class="wi"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21a8 8 0 0 1 16 0" />
-            </svg>
-            <h3>Ex-broadcast technicians</h3>
-            <p>
-              Deep, hands-on expertise from working with leading NZ television,
-              broadcasting and technology companies.
-            </p>
-          </div>
-          <div class="why-item reveal d3">
-            <svg
-              class="wi"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" />
-            </svg>
-            <h3>Same-day callouts</h3>
-            <p>
-              Prompt on-site support across Auckland — we aim to get to you fast
-              and resolve issues efficiently.
-            </p>
-          </div>
-          <div class="why-item reveal d1">
-            <svg
-              class="wi"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-            <h3>Workmanship guaranteed</h3>
-            <p>
-              Tidy, professional work that's tested before we leave and backed
-              by our guarantee.
-            </p>
-          </div>
-          <div class="why-item reveal d2">
-            <svg
-              class="wi"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path
-                d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"
-              />
-            </svg>
-            <h3>Senior discounts</h3>
-            <p>
-              Discounted rates for senior citizens as a gesture of respect and
-              support for our community.
-            </p>
-          </div>
-          <div class="why-item reveal d3">
-            <svg
-              class="wi"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path d="M3 21h18M5 21V7l7-4 7 4v14" />
-              <path d="M9 21v-6h6v6" />
-            </svg>
-            <h3>Home &amp; commercial</h3>
-            <p>
-              From single-home aerials to commercial multi-room setups — we
-              handle jobs of every size.
-            </p>
-          </div>
+      <section class="wrap contact" id="contact">
+        <div class="contact-info">
+          <h2>Get a free quote</h2>
+          <p class="lede">Call or send the form. We test the signal on site, fix it, and check it with you before we leave.</p>
+          <a class="big-phone" href="tel:0220746441">022 074 6441</a>
+          <p>Monday to Saturday</p>
+          <p><a href="mailto:tvsignalsolutions.co.nz@gmail.com">tvsignalsolutions.co.nz@gmail.com</a></p>
         </div>
 
-        <div class="stats reveal">
-          <div class="stat">
-            <div class="num" data-count="10" data-suffix="+">0</div>
-            <div class="lbl">Regions covered</div>
-          </div>
-          <div class="stat">
-            <div class="num" data-count="4.9">0</div>
-            <div class="lbl">Average rating</div>
-          </div>
-          <div class="stat">
-            <div class="num" data-count="15" data-suffix="+">0</div>
-            <div class="lbl">Years' experience</div>
-          </div>
-          <div class="stat">
-            <div class="num" data-count="100" data-suffix="%">0</div>
-            <div class="lbl">NZ owned &amp; run</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== REVIEWS ===================== -->
-    <section class="section-pad" id="reviews">
-      <div class="wrap">
-        <!-- Google logo sprite (referenced by <use> below) -->
-        <svg
-          width="0"
-          height="0"
-          style="position: absolute; overflow: hidden"
-          aria-hidden="true"
-        >
-          <symbol id="g-logo" viewBox="0 0 48 48">
-            <path
-              fill="#4285F4"
-              d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
-            />
-            <path
-              fill="#34A853"
-              d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
-            />
-            <path
-              fill="#FBBC05"
-              d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"
-            />
-            <path
-              fill="#EA4335"
-              d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"
-            />
-          </symbol>
-        </svg>
-
-        <div class="sec-head center reveal">
-          <span class="kicker center">Reviews</span>
-          <h2 class="sec-title">Loved by Aucklanders</h2>
-          <p class="sec-sub">
-            Real feedback from real customers across Tāmaki Makaurau — verified
-            on Google.
-          </p>
-        </div>
-
-        <div class="rev-layout">
-          <!-- rating summary -->
-          <aside class="rev-summary reveal">
-            <div class="rev-g-row">
-              <svg class="rev-g" viewBox="0 0 48 48" aria-hidden="true">
-                <use href="#g-logo" />
-              </svg>
-              <div>
-                <div class="rev-score">4.8</div>
-                <div
-                  class="stars-frac"
-                  style="--pct: 96%"
-                  aria-label="4.8 out of 5 stars"
-                >
-                  ★★★★★
-                </div>
-              </div>
-            </div>
-            <p class="rev-source">Based on real Google reviews</p>
-            <div class="rev-meta">
-              <div class="rev-meta-item">
-                <b>100%</b><span>Would recommend</span>
-              </div>
-              <div class="rev-meta-item">
-                <b>Same-day</b><span>Typical response</span>
-              </div>
-            </div>
-            <div class="rev-actions">
-              <a
-                class="btn btn-primary"
-                href="https://www.google.com/search?q=TV+Signal+Solutions+Auckland+reviews"
-                target="_blank"
-                rel="noopener"
-                >Leave a review</a
-              >
-              <a
-                class="rev-readall"
-                href="https://www.google.com/search?q=TV+Signal+Solutions+Auckland+reviews"
-                target="_blank"
-                rel="noopener"
-                >Read all on Google
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </aside>
-
-          <!-- rotating testimonial -->
-          <div class="rev-stage reveal d2">
-            <span class="rev-quote-mark">“</span>
-            <div class="rev-cards" id="rev-cards">
-              <article class="rev-card active">
-                <div class="rev-badge">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <use href="#g-logo" /></svg
-                  >Verified · Google
-                </div>
-                <div class="stars">★★★★★</div>
-                <p class="rev-text">
-                  Found Abdul online and made contact and came round to take
-                  care of our signal issues. Couldn't recommend him highly
-                  enough. He took care of all the issues and went above and
-                  beyond — tidying up all our broadband, Wi-Fi, computers &amp;
-                  TVs. Everything is working perfectly. Extremely knowledgeable
-                  &amp; professional. Will always be using him in future.
-                </p>
-                <div class="rev-author">
-                  <span class="av">PD</span>
-                  <div>
-                    <b>Paul Davidson</b><span>Local Guide · Google review</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="rev-card">
-                <div class="rev-badge">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <use href="#g-logo" /></svg
-                  >Verified · Google
-                </div>
-                <div class="stars">★★★★★</div>
-                <p class="rev-text">
-                  We suddenly had no TV signal. Abdul replied — very friendly,
-                  uncomplicated and offered the best price, so we picked him. We
-                  let him know that we are Deaf. Not a problem for him: he came
-                  on time, communication went smoothly by writing, and he
-                  cracked the problem within 10 minutes. Awesome service.
-                </p>
-                <div class="rev-author">
-                  <span class="av">MH</span>
-                  <div><b>Michael Heuberger</b><span>Google review</span></div>
-                </div>
-              </article>
-
-              <article class="rev-card">
-                <div class="rev-badge">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <use href="#g-logo" /></svg
-                  >Verified · Google
-                </div>
-                <div class="stars">★★★★★</div>
-                <p class="rev-text">
-                  What a wonderful person Abdul is. He is a credit to his
-                  profession and his work is of the highest standard. I totally
-                  recommend his services and I doubt you will get a better
-                  skilled technician anywhere else. Abdul systematically found
-                  the problem and rectified it accordingly. One happy customer.
-                </p>
-                <div class="rev-author">
-                  <span class="av">EB</span>
-                  <div><b>Elliott Burcher</b><span>Google review</span></div>
-                </div>
-              </article>
-
-              <article class="rev-card">
-                <div class="rev-badge">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <use href="#g-logo" /></svg
-                  >Verified · Google
-                </div>
-                <div class="stars">★★★★★</div>
-                <p class="rev-text">
-                  Awesome service. Abdul is so clever, friendly, reliable and
-                  reasonably priced. Also very patient (as I am so
-                  tech-challenged!). He did a few different jobs for us, turned
-                  up on time, great communication and everything is now working
-                  perfectly.
-                </p>
-                <div class="rev-author">
-                  <span class="av">TB</span>
-                  <div>
-                    <b>Tracie Byerley</b
-                    ><span>Local Guide · Google review</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="rev-card">
-                <div class="rev-badge">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <use href="#g-logo" /></svg
-                  >Verified · Google
-                </div>
-                <div class="stars">★★★★★</div>
-                <p class="rev-text">
-                  I was delighted at the fast response to fixing my aerial.
-                  Abdul arrived spot on time and quickly came up with a solution
-                  to the issue. His work ethic and attention to detail exceed
-                  expectations and I have no reservations in recommending his
-                  services.
-                </p>
-                <div class="rev-author">
-                  <span class="av">DH</span>
-                  <div><b>David Hedgley</b><span>Google review</span></div>
-                </div>
-              </article>
-
-              <article class="rev-card">
-                <div class="rev-badge">
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <use href="#g-logo" /></svg
-                  >Verified · Google
-                </div>
-                <div class="stars">★★★★★</div>
-                <p class="rev-text">
-                  Professional, prompt, fairly priced service.
-                </p>
-                <div class="rev-author">
-                  <span class="av">JH</span>
-                  <div><b>Jane Henrys</b><span>Google review</span></div>
-                </div>
-              </article>
-            </div>
-            <div class="rev-dots" id="rev-dots"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- developer credit strip is in the footer -->
-
-    <!-- ===================== CONTACT ===================== -->
-    <section class="section-pad" id="contact">
-      <div class="wrap contact">
-        <div class="contact-info reveal">
-          <span class="kicker">Get in touch</span>
-          <h2 class="sec-title">Get a free quote today</h2>
-          <p class="sec-sub">
-            Tell us what's going on and we'll sort it. Free phone quotes, no
-            obligation — call us or send the form and we'll be in touch.
-          </p>
-          <div class="row">
-            <div class="ci">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
-                />
-              </svg>
-            </div>
-            <div><b>Call us</b><a href="tel:0220746441">022 074 6441</a></div>
-          </div>
-          <div class="row">
-            <div class="ci">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 6-10 7L2 6" />
-              </svg>
-            </div>
-            <div>
-              <b>Email</b
-              ><a href="mailto:tvsignalsolutions.co.nz@gmail.com"
-                >tvsignalsolutions.co.nz@gmail.com</a
-              >
-            </div>
-          </div>
-          <div class="row">
-            <div class="ci">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-            <div>
-              <b>Service area</b><span>Auckland-wide · New Zealand</span>
-            </div>
-          </div>
-          <div class="row">
-            <div class="ci">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </div>
-            <div>
-              <b>Hours</b><span>Mon–Sat</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="form reveal d2">
-          <h3>Request a free quote</h3>
-          <p class="fdesc">
-            We'll get back to you fast — usually the same day.
-          </p>
+        <div class="form-area">
           <form id="quote-form">
-            <div class="field-row">
-              <div class="field">
-                <label>Name</label
-                ><input
-                  type="text"
-                  name="name"
-                  placeholder="Your name"
-                  required
-                />
-              </div>
-              <div class="field">
-                <label>Phone</label
-                ><input
-                  type="tel"
-                  name="phone"
-                  placeholder="02X XXX XXXX"
-                  required
-                />
-              </div>
+            <div class="field">
+              <label for="q-name">Name</label>
+              <input id="q-name" type="text" name="name" autocomplete="name" required />
             </div>
             <div class="field">
-              <label>Email</label
-              ><input type="email" name="email" placeholder="you@email.com" />
+              <label for="q-phone">Phone</label>
+              <input id="q-phone" type="tel" name="phone" autocomplete="tel" required />
             </div>
             <div class="field">
-              <label>What do you need help with?</label>
-              <select name="service">
+              <label for="q-email">Email <span>(optional)</span></label>
+              <input id="q-email" type="email" name="email" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="q-service">What do you need help with?</label>
+              <select id="q-service" name="service">
                 <option>TV aerial / antenna</option>
                 <option>TV repair</option>
                 <option>Satellite / Starlink</option>
@@ -1148,219 +262,36 @@
                 <option>Something else</option>
               </select>
             </div>
-            <div class="field">
-              <label>Message</label
-              ><textarea
-                name="message"
-                placeholder="Tell us a little about the issue and your suburb…"
-              ></textarea>
+            <div class="field field-full">
+              <label for="q-message">Message <span>(optional)</span></label>
+              <textarea id="q-message" name="message" rows="4" placeholder="What's happening, and which suburb you're in"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg">
-              Send my request
-            </button>
+            <button type="submit" class="btn btn-main">Send my request</button>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
           </form>
-          <div class="form-success" id="form-success">
-            <div class="check">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="m5 13 4 4L19 7" />
-              </svg>
-            </div>
-            <h3>Request sent — thank you!</h3>
-            <p
-              id="form-success-note"
-              style="color: var(--muted); max-width: 34ch"
-            >
-              We'll be in touch shortly. Need it sorted now? Call us on
-              <a href="tel:0220746441" style="color: var(--accent-2)"
-                >022 074 6441</a
-              >.
-            </p>
-            <button class="btn btn-ghost" id="form-reset">Send another</button>
+          <div class="form-done" id="form-done" tabindex="-1" hidden>
+            <h3>Request sent, thank you</h3>
+            <p>We'll be in touch shortly. Need it sorted now? Call <a href="tel:0220746441">022 074 6441</a>.</p>
+            <button class="link" type="button" id="form-reset">Send another</button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- ===================== FOOTER ===================== -->
     <footer class="footer">
       <div class="wrap">
-        <div class="footer-top">
-          <div>
-            <a class="brand" href="#top">
-              <img
-                class="brand-mark"
-                src="assets/brand-mark.png"
-                alt=""
-                aria-hidden="true"
-              />
-              <span class="brand-name"
-                ><b>TV SIGNAL</b> SOLUTIONS<span
-                  >AUCKLAND · NEW ZEALAND</span
-                ></span
-              >
-            </a>
-            <p>
-              Reliable TV, signal &amp; connectivity services across Auckland.
-              100% New Zealand owned &amp; operated family business.
-            </p>
-          </div>
-          <div>
-            <h4>Services</h4>
-            <ul>
-              <li><a href="#services">TV aerials &amp; antennas</a></li>
-              <li><a href="#services">TV repair</a></li>
-              <li><a href="#services">Satellite &amp; Starlink</a></li>
-              <li><a href="#services">Reception &amp; tuning</a></li>
-              <li><a href="#services">WiFi &amp; networking</a></li>
-              <li><a href="#services">CCTV, security &amp; IT</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Contact</h4>
-            <ul>
-              <li><a href="tel:0220746441">022 074 6441</a></li>
-              <li>
-                <a href="mailto:tvsignalsolutions.co.nz@gmail.com">Email us</a>
-              </li>
-              <li>
-                <span style="color: var(--muted)">Auckland, New Zealand</span>
-              </li>
-              <li><a href="#contact">Get a free quote</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span
-            >© <span id="year">2026</span> TV Signal Solutions Ltd · All rights
-            reserved</span
-          >
-          <span
-            >Designed &amp; built by
-            <a
-              href="mailto:amirmasodgh@icloud.com?subject=Web%20project%20enquiry"
-              style="
-                color: var(--muted);
-                text-decoration: none;
-                border-bottom: 1px solid var(--line);
-                padding-bottom: 1px;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color='var(--accent-2)'"
-              onmouseout="this.style.color='var(--muted)'"
-              >Amir</a
-            >
-            ·
-            <a
-              href="https://amirghorbani.dev"
-              target="_blank"
-              rel="noopener"
-              style="
-                color: var(--muted);
-                text-decoration: none;
-                border-bottom: 1px solid var(--line);
-                padding-bottom: 1px;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color='var(--accent-2)'"
-              onmouseout="this.style.color='var(--muted)'"
-              >amirghorbani.dev</a
-            ></span
-          >
-        </div>
+        <p>© <span id="year">2026</span> TV Signal Solutions Ltd, Auckland</p>
+        <p>Website by <a href="https://amirghorbani.dev" target="_blank" rel="noopener">Amir Ghorbani</a></p>
       </div>
     </footer>
 
-    <!-- ===================== CHAT WIDGET ===================== -->
-    <button class="chat-fab" id="chat-fab" aria-label="Open chat">
-      <span class="pulse"></span>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path
-          d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.6-.8L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z"
-        />
-      </svg>
-      <span>Live chat</span>
-    </button>
-
-    <div
-      class="chat-panel"
-      id="chat-panel"
-      role="dialog"
-      aria-label="Signal Assistant chat"
-    >
-      <div class="chat-head">
-        <div class="av">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <rect x="4" y="8" width="16" height="11" rx="3" />
-            <path d="M12 8V4M9 13h.01M15 13h.01M2 12v3M22 12v3" />
-          </svg>
-        </div>
-        <div><b>Signal Assistant</b><span>Online now</span></div>
-        <button class="chat-close" id="chat-close" aria-label="Close chat">
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div class="chat-body" id="chat-body"></div>
-      <div class="chat-suggest" id="chat-suggest">
-        <button data-action="callback">📞 Request a callback</button>
-        <button>Do you install Starlink?</button>
-        <button>What areas do you cover?</button>
-      </div>
-      <div class="chat-input">
-        <input
-          type="text"
-          id="chat-input-field"
-          placeholder="Ask about your signal…"
-          autocomplete="off"
-        />
-        <button id="chat-send" aria-label="Send">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="m22 2-7 20-4-9-9-4Z" />
-            <path d="M22 2 11 13" />
-          </svg>
-        </button>
-      </div>
+    <div class="call-bar" id="call-bar">
+      <a class="btn btn-main" href="tel:0220746441"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Call</a>
+      <a class="btn btn-line" href="#contact">Free quote</a>
     </div>
 
-    <script src="js/assets-data.js"></script>
-    <script src="js/image-slot.js"></script>
-    <script src="js/hero.js"></script>
-
-    <script src="js/coverage.js"></script>
-    <script src="js/leads.js"></script>
-    <script src="js/chat.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/background.js"></script>
-    <script src="js/work.js"></script>
-    <script src="js/reviews.js"></script>
-    <script src="js/carousel.js"></script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/leads.js" defer></script>
+    <script src="js/main.js" defer></script>
   </body>
 </html>
