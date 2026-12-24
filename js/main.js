@@ -82,35 +82,6 @@
         );
         document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-        /* stat counters */
-        const counted = new WeakSet();
-        const statIO = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (!e.isIntersecting || counted.has(e.target)) return;
-              counted.add(e.target);
-              const node = e.target;
-              const target = parseFloat(node.dataset.count);
-              const suffix = node.dataset.suffix || "";
-              const dec = node.dataset.count.indexOf(".") > -1 ? 1 : 0;
-              const dur = 1500;
-              const t0 = performance.now();
-              const tick = (now) => {
-                const p = Math.min(1, (now - t0) / dur);
-                const eased = 1 - Math.pow(1 - p, 3);
-                node.textContent = (target * eased).toFixed(dec) + suffix;
-                if (p < 1) requestAnimationFrame(tick);
-                else node.textContent = target.toFixed(dec) + suffix;
-              };
-              requestAnimationFrame(tick);
-            });
-          },
-          { threshold: 0.5 }
-        );
-        document
-          .querySelectorAll("[data-count]")
-          .forEach((el) => statIO.observe(el));
-
         /* suburb sequential highlight */
         const subs = Array.from(document.querySelectorAll(".suburb"));
         if (subs.length) {
