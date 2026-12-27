@@ -529,37 +529,6 @@ section[id] {
     margin-left: clamp(20px, 6vw, 120px);
   }
 }
-/* New Year greeting, takes the kicker's place while js/new-year.js is on */
-.new-year-greeting {
-  margin: 0 0 16px;
-  font-family: var(--display);
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 600;
-  line-height: 1.3;
-  color: #ffd25e;
-}
-.new-year-greeting[hidden],
-.kicker[hidden],
-.is-new-year .hud-chip {
-  display: none;
-}
-@media (max-width: 780px) {
-  /* room above the greeting for the particle "2027" */
-  .is-new-year .hero-content {
-    padding-top: 164px;
-  }
-  .is-new-year .hero::before {
-    top: 140px;
-    -webkit-mask-image: linear-gradient(transparent, #000 90px);
-    mask-image: linear-gradient(transparent, #000 90px);
-  }
-  .is-new-year .hero-cta {
-    margin-top: 20px;
-  }
-  .is-new-year .new-year-greeting {
-    margin-bottom: 8px;
-  }
-}
 .hero h1 {
   font-size: clamp(40px, 6.6vw, 80px);
   font-weight: 700;

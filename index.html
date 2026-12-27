@@ -63,6 +63,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="new-year.css" />
     <script
       src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
       integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"
@@ -299,7 +300,7 @@
       <div class="hero-fallback" id="hero-fallback"></div>
       <div class="hero-glow"></div>
       <div class="hero-content">
-        <!-- New Year greeting: js/new-year.js swaps it in by the date in Auckland -->
+        <!-- New Year greeting and scene: js/new-year.js shows them by the date in Auckland -->
         <p
           class="new-year-greeting"
           data-new-year
@@ -358,6 +359,8 @@
         <div class="bar"></div>
       </div>
     </section>
+    <!-- runs straight after the hero, so the New Year version is there from the first paint -->
+    <script src="js/new-year.js"></script>
 
     <!-- ===================== STRIP ===================== -->
     <div class="strip" aria-hidden="true">
@@ -1362,7 +1365,6 @@
 
     <script src="js/assets-data.js"></script>
     <script src="js/image-slot.js"></script>
-    <script src="js/new-year.js"></script>
     <script src="js/hero.js"></script>
 
     <script src="js/coverage.js"></script>
