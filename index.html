@@ -299,7 +299,17 @@
       <div class="hero-fallback" id="hero-fallback"></div>
       <div class="hero-glow"></div>
       <div class="hero-content">
-        <span class="kicker">100% NZ Owned · Auckland-Wide</span>
+        <!-- New Year greeting: js/new-year.js swaps it in by the date in Auckland -->
+        <p
+          class="new-year-greeting"
+          data-new-year
+          data-show-from="2026-12-31"
+          data-show-until="2027-01-01"
+          hidden
+        >
+          Happy New Year, Auckland!
+        </p>
+        <span class="kicker" id="hero-kicker">100% NZ Owned · Auckland-Wide</span>
         <h1>
           Crystal-clear signal,<br /><span class="grad-text"
             >anywhere in Auckland.</span
@@ -1352,6 +1362,7 @@
 
     <script src="js/assets-data.js"></script>
     <script src="js/image-slot.js"></script>
+    <script src="js/new-year.js"></script>
     <script src="js/hero.js"></script>
 
     <script src="js/coverage.js"></script>

@@ -25,7 +25,21 @@
           },
         ];
 
-        const N = 11000; // particle count
+        // seasonal shapes (js/new-year.js) play before the usual ones
+        const SEASON = window.TVS_SEASON || null;
+        if (SEASON) {
+          if (SEASON.phone) IMAGES.length = 0; // phones: seasonal shapes only
+          IMAGES.unshift(
+            ...SEASON.shapes.map((src) => ({
+              src,
+              crop: [0, 0, 1, 1],
+              lum: 70,
+              bb: 76,
+            }))
+          );
+        }
+
+        const N = SEASON && SEASON.phone ? 1500 : 11000; // particle count
         const HOLD = 4600; // ms holding a shape
         const MORPH = 2600; // ms morphing between shapes (longer = gentler)
         const INTRO = 4200; // ms first assembly from dispersed cloud
@@ -79,6 +93,7 @@
         }
         // weighted palette pick: mostly brand cyan, with ice-white, azure and a hint of indigo
         function pickSprite() {
+          if (SEASON && Math.random() < 0.3) return 4;
           const r = Math.random();
           return r < 0.5 ? 0 : r < 0.7 ? 1 : r < 0.88 ? 2 : 3;
         }
@@ -161,10 +176,13 @@
 
         /* ---------- map a unit cloud to current canvas pixels ---------- */
         function scaleFor() {
+          if (SEASON && SEASON.phone) return Math.min(W - 40, SEASON.phone.width);
           const base = Math.min(W, H * 1.15);
           return base * (W > 900 ? 0.92 : 0.86);
         }
         function originFor() {
+          if (SEASON && SEASON.phone)
+            return [20 + scaleFor() / 2, SEASON.phone.centreY];
           const ox = W > 900 ? W * 0.72 : W * 0.66;
           const oy = W > 900 ? H * 0.5 : H * 0.39;
           return [ox, oy];
@@ -441,6 +459,13 @@
               [0.8, "rgba(70,90,220,0.14)"],
               [1, "rgba(70,90,220,0)"],
             ]), // indigo hint
+            makeSprite([
+              [0, "rgba(255,250,230,1)"],
+              [0.22, "rgba(255,210,94,0.92)"],
+              [0.5, "rgba(255,170,50,0.45)"],
+              [0.8, "rgba(255,150,30,0.14)"],
+              [1, "rgba(255,150,30,0)"],
+            ]), // festive gold (seasonal only)
           ];
           spriteBright = makeSprite([
             [0, "rgba(255,255,255,1)"],
