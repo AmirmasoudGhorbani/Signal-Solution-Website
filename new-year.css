@@ -2,13 +2,19 @@
    TV Signal Solutions — New Year theme
    Applies only while js/new-year.js sets .is-new-year on <html>.
    ============================================================ */
+/* js/new-year.js writes the greeting with a sparkler on a canvas in this box;
+   the text itself stays for screen readers. */
 .new-year-greeting {
-  margin: 0 0 16px;
-  font-family: var(--display);
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 600;
-  line-height: 1.3;
-  color: #ffd25e;
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 233 / 33;
+  margin: 0 0 24px;
+  color: transparent;
+}
+.new-year-greeting canvas {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
 }
 .new-year-greeting[hidden],
 .kicker[hidden],
@@ -92,7 +98,8 @@
     padding-top: calc(40vw + 62px);
   }
   .is-new-year .new-year-greeting {
-    margin-bottom: 8px;
+    width: min(76%, 320px);
+    margin-bottom: 12px;
   }
   .is-new-year .hero h1 {
     font-size: min(8vw, 48px);

@@ -63,7 +63,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="new-year.css" />
+    <link rel="stylesheet" href="new-year.css?v=2" />
     <script
       src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
       integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"
@@ -300,15 +300,15 @@
       <div class="hero-fallback" id="hero-fallback"></div>
       <div class="hero-glow"></div>
       <div class="hero-content">
-        <!-- New Year greeting and scene: js/new-year.js shows them by the date in Auckland -->
+        <!-- New Year greeting and scene: js/new-year.js shows them by the clock in Auckland -->
         <p
           class="new-year-greeting"
           data-new-year
-          data-show-from="2026-12-31"
-          data-show-until="2027-01-01"
+          data-show-from="2026-12-31T23:00"
+          data-show-until="2027-01-03T00:00"
           hidden
         >
-          Happy New Year, Auckland!
+          Happy New Year
         </p>
         <span class="kicker" id="hero-kicker">100% NZ Owned · Auckland-Wide</span>
         <h1>
@@ -360,7 +360,7 @@
       </div>
     </section>
     <!-- runs straight after the hero, so the New Year version is there from the first paint -->
-    <script src="js/new-year.js"></script>
+    <script src="js/new-year.js?v=2"></script>
 
     <!-- ===================== STRIP ===================== -->
     <div class="strip" aria-hidden="true">
